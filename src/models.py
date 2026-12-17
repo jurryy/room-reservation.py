@@ -21,21 +21,10 @@ class Room:
     slot: int
     rate: float
     occupied: bool = False
-    guest_name: str = ""
-    contact_number: str = ""
-    check_in_time: int = 0
-    check_out_time: int = 0
-
-
-@dataclass
-class Sale:
-    id: int
-    timestamp: int
-    floor: int
-    room_num: int
-    guest_name: str
-    amount: float
-    actor: str
+    guestName: str = ""
+    contactNumber: str = ""
+    checkInTime: int = 0
+    checkOutTime: int = 0
 
 
 @dataclass

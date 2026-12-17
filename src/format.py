@@ -1,22 +1,17 @@
 from datetime import datetime
 
 
-def format_time_left(seconds: int) -> str:
-    if seconds <= 0:
-        over = abs(seconds)
-        h, rem = divmod(over, 3600)
-        m, s = divmod(rem, 60)
-        if h > 0: return f"-{h}h {m:02d}m"
-        return f"-{m:02d}:{s:02d}"
-    h, rem = divmod(seconds, 3600)
+def formatTimeLeft(seconds):
+    prefix = "-" if seconds <= 0 else ""
+    suffix = "" if seconds <= 0 else " left"
+    h, rem = divmod(abs(seconds), 3600)
     m, s = divmod(rem, 60)
     if h >= 24:
         d, h = divmod(h, 24)
-        return f"{d}d {h}h left"
-    if h > 0: return f"{h}h {m:02d}m left"
-    return f"{m:02d}:{s:02d} left"
+        return f"{prefix}{d}d {h}h{suffix}"
+    if h > 0:
+        return f"{prefix}{h}h {m:02d}m{suffix}"
+    return f"{prefix}{m:02d}:{s:02d}{suffix}"
 
 
-def format_ts(ts: int) -> str:
-    if ts <= 0: return "—"
-    return datetime.fromtimestamp(ts).strftime("%b %d, %Y  %I:%M %p")
+formatTs = lambda ts: datetime.fromtimestamp(ts).strftime("%b %d, %Y  %I:%M %p") if ts > 0 else "—"
